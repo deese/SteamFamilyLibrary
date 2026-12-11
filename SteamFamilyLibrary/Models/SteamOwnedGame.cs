@@ -14,8 +14,9 @@ namespace SteamFamilyLibrary.Models
         [JsonProperty("game_count")]
         public int GameCount { get; set; }
 
+        // Null when the profile (or its game details) is private: Steam omits the field.
         [JsonProperty("games")]
-        public List<SteamOwnedGame> Games { get; set; } = new List<SteamOwnedGame>();
+        public List<SteamOwnedGame> Games { get; set; }
     }
 
     public class SteamOwnedGame

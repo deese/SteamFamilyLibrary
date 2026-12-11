@@ -14,14 +14,29 @@
                      Text="{Binding Settings.SteamApiKey, UpdateSourceTrigger=PropertyChanged}"
                      ToolTip="Create a key at https://steamcommunity.com/dev/apikey"/>
 
-            <TextBlock Text="Family members SteamID64 (one per line or separated by commas)"
+            <TextBlock Text="Your Steam profile (SteamID64, profile URL or profile name)"
                        FontWeight="Bold"
+                       Margin="0,12,0,0"/>
+            <TextBox Margin="0,4,0,8"
+                     Text="{Binding Settings.MySteamId, UpdateSourceTrigger=PropertyChanged}"/>
+
+            <TextBlock Text="Family members (SteamID64, profile URL or profile name; one per line or separated by commas)"
+                       FontWeight="Bold"
+                       TextWrapping="Wrap"
                        Margin="0,12,0,0"/>
             <TextBox Margin="0,4,0,8"
                      Text="{Binding Settings.FamilySteamIds, UpdateSourceTrigger=PropertyChanged}"
                      AcceptsReturn="True"
                      Height="100"
                      VerticalScrollBarVisibility="Auto"/>
+
+            <CheckBox Content="Exclude games I already own"
+                      IsChecked="{Binding Settings.ExcludeOwnedGames}"
+                      Margin="0,4,0,0"/>
+            <CheckBox Content="Only games that support Steam Family Sharing"
+                      IsChecked="{Binding Settings.OnlyShareable}"/>
+            <CheckBox Content="Include free-to-play games"
+                      IsChecked="{Binding Settings.IncludeFreeGames}"/>
 
             <StackPanel Orientation="Horizontal" Margin="0,12,0,0">
                 <StackPanel Width="150" Margin="0,0,12,0">

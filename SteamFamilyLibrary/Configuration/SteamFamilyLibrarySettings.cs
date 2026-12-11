@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Newtonsoft.Json;
+using SteamFamilyLibrary.Logic;
 
 namespace SteamFamilyLibrary.Configuration
 {
@@ -12,7 +13,17 @@ namespace SteamFamilyLibrary.Configuration
 
         public string SteamApiKey { get; set; } = string.Empty;
 
+        /// <summary>Your own SteamID64 (URLs and profile names are resolved on save).</summary>
+        public string MySteamId { get; set; } = string.Empty;
+
+        /// <summary>Family members: SteamID64, profile URLs or profile names, resolved to SteamID64 on save.</summary>
         public string FamilySteamIds { get; set; } = string.Empty;
+
+        public bool ExcludeOwnedGames { get; set; } = true;
+
+        public bool OnlyShareable { get; set; } = true;
+
+        public bool IncludeFreeGames { get; set; }
 
         public bool FetchMetadataOnImport { get; set; } = true;
 
@@ -27,18 +38,12 @@ namespace SteamFamilyLibrary.Configuration
         [JsonIgnore]
         public bool IsConfigured => !string.IsNullOrWhiteSpace(SteamApiKey) && GetNormalizedSteamIds().Any();
 
+        /// <summary>Resolved family member SteamID64s, excluding your own account.</summary>
         public IEnumerable<string> GetNormalizedSteamIds()
         {
-            if (string.IsNullOrWhiteSpace(FamilySteamIds))
-            {
-                return Enumerable.Empty<string>();
-            }
-
-            return FamilySteamIds
-                .Split(new[] { '\r', '\n', ',', ';', ' ' }, StringSplitOptions.RemoveEmptyEntries)
-                .Select(id => id.Trim())
-                .Where(id => !string.IsNullOrWhiteSpace(id))
-                .Distinct(StringComparer.OrdinalIgnoreCase);
+            return SteamIdParser.SplitEntries(FamilySteamIds)
+                .Where(SteamIdParser.IsSteamId64)
+                .Where(id => !string.Equals(id, MySteamId?.Trim(), StringComparison.Ordinal));
         }
 
         public SteamFamilyLibrarySettings Clone()

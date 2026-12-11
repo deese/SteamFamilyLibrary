@@ -35,7 +35,7 @@ namespace SteamFamilyLibrary.Services
                 Developers = BuildPropertySet(data["developers"] as JArray),
                 Publishers = BuildPropertySet(data["publishers"] as JArray),
                 Genres = BuildPropertySet((data["genres"] as JArray)?.Select(j => j["description"]?.Value<string>())),
-                Tags = BuildPropertySet((data["categories"] as JArray)?.Select(j => j["description"]?.Value<string>())),
+                Features = BuildPropertySet((data["categories"] as JArray)?.Select(j => j["description"]?.Value<string>())),
                 ReleaseDate = ParseReleaseDate(data["release_date"]?["date"]?.Value<string>()),
                 CommunityScore = data["metacritic"]?["score"]?.Value<int?>()
             };
