@@ -1,0 +1,9 @@
+# Normalize text files to LF in the repository; checkout uses the platform's native line endings.
+* text=auto
+
+# Binary assets
+*.png binary
+*.ico binary
+*.jpg binary
+*.dll binary
+*.pext binary
