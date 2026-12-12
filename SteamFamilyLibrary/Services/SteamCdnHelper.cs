@@ -11,7 +11,8 @@ namespace SteamFamilyLibrary.Services
                 return null;
             }
 
-            return $"https://media.steampowered.com/steamcommunity/public/images/apps/{appId}/{hash}.ico";
+            // img_icon_url hashes are served as JPEG; the .ico variant returns 404.
+            return $"https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appId}/{hash}.jpg";
         }
 
         public static string GetLogoUrl(uint appId, string hash)

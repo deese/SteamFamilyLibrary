@@ -296,6 +296,12 @@ namespace SteamFamilyLibrary
                     GetOwnerTagNames(game, ownerNames).Select(name => (MetadataProperty)new MetadataNameProperty(name)))
             };
 
+            var iconUrl = SteamCdnHelper.GetIconUrl(game.AppId, game.IconHash);
+            if (iconUrl != null)
+            {
+                metadata.Icon = new MetadataFile(iconUrl);
+            }
+
             metadata.GameActions = new List<GameAction>
             {
                 new GameAction
