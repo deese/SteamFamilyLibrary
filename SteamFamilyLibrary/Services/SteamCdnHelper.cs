@@ -12,7 +12,8 @@ namespace SteamFamilyLibrary.Services
             }
 
             // img_icon_url hashes are served as JPEG; the .ico variant returns 404.
-            return $"https://cdn.cloudflare.steamstatic.com/steamcommunity/public/images/apps/{appId}/{hash}.jpg";
+            // The legacy /steamcommunity/public/ path lacks icons for recent apps; community_assets has all.
+            return $"https://shared.fastly.steamstatic.com/community_assets/images/apps/{appId}/{hash}.jpg";
         }
 
         public static string GetLogoUrl(uint appId, string hash)
